@@ -33,7 +33,7 @@ and vLLM plugin entry point. For the Blackwell variant, first follow its
 After preparing the dependencies, clone the repository and install one variant.
 
 ```bash
-git clone https://github.com/fxmeng/RISA.git
+git clone https://github.com/llm-sys/RISA.git
 cd RISA/_blackwell  # alternatively: RISA/_hopper
 python -m pip install --no-index --no-deps --no-build-isolation ./resmisa_vllm_patch_v1_0
 bash ds_v32_vllm_serve.sh /path/to/DeepSeek-V3.2
