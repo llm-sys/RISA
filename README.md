@@ -1,15 +1,12 @@
-# MISA-2: ResMiSA: Residual Mixture of Sparse Attention for Long-Context LLM Inference [Preprint]
+# RISA: Residual Indexer Sparse Attention for Long-Context LLM Inference
 
-This folder hosts MISA-2; the accompanying paper is titled **ResMiSA**.
+RISA extends MISA with an always-active shared expert that fuses the linear contributions of all indexer heads, while routed residual experts supply nonlinear corrections. The shared path preserves a direct gradient path through every head. Combined with LiteTopK, RISA achieves a 2.43× end-to-end time-to-first-token speedup over DSA at 1M context.
 
-ResMiSA extends MISA with an always-active shared expert that fuses the linear contributions of all indexer heads, while routed residual experts supply nonlinear corrections. The shared path preserves a direct gradient path through every head. Combined with LiteTopK, ResMiSA achieves a 2.43× end-to-end time-to-first-token speedup over DSA at 1M context.
-
-[[Paper (PDF)]](resmisa.pdf)
+[Paper (PDF)](resmisa.pdf) · The original manuscript uses the title **ResMiSA: Residual Mixture of Sparse Attention for Long-Context LLM Inference**.
 
 ## Code
 
-The inference implementation is available in two variants. Internal package names
-use `ResMISA`; this is the MISA-2 / ResMiSA method described in the paper.
+The inference implementation is available in two variants. The vLLM plugin retains its original `resmisa` package names, entry point and environment variables for compatibility.
 
 | Variant | Implementation | Setup |
 | --- | --- | --- |
@@ -33,10 +30,11 @@ Install **one variant per environment**: both provide the same Python package
 and vLLM plugin entry point. For the Blackwell variant, first follow its
 [pinned DeepGEMM/CUTLASS header setup](_blackwell/readme.md).
 
-From the repository root, after preparing the dependencies:
+After preparing the dependencies, clone the repository and install one variant.
 
 ```bash
-cd MISA-2/_blackwell  # alternatively: MISA-2/_hopper
+git clone https://github.com/fxmeng/RISA.git
+cd RISA/_blackwell  # alternatively: RISA/_hopper
 python -m pip install --no-index --no-deps --no-build-isolation ./resmisa_vllm_patch_v1_0
 bash ds_v32_vllm_serve.sh /path/to/DeepSeek-V3.2
 ```

@@ -1,4 +1,4 @@
-# ResMISA Hopper
+# RISA Hopper
 
 Selected algorithm source: resmisa_prefill_final_20261019_v2. September minmax prefill
 head selection is retained; prefill and decode token TopK both use resmisa_fast_topk.

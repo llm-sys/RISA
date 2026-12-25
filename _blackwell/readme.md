@@ -1,4 +1,4 @@
-# ResMISA Blackwell HOT
+# RISA Blackwell HOT
 
 Selected algorithm source: resmisa_clean_v1. Complete HOT prefill uses select_prefill;
 decode token TopK remains exact_topk with the colleague paged minmax scorer.
