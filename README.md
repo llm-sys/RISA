@@ -62,3 +62,16 @@ licenses of external Blackwell headers.
 ## Authors
 
 Ruijie Zhou, Zhixin Pan, Fanxu Meng, Jinbao Xue, Ke Zhang, Jun Yu, Wenjie Pei
+
+## Citation
+
+```bibtex
+@misc{zhou2026risa,
+  title = {RISA: Residual Indexer Sparse Attention for Long-Context LLM Inference},
+  author = {Zhou, Ruijie and Pan, Zhixin and Meng, Fanxu and Xue, Jinbao and Zhang, Ke and Yu, Jun and Pei, Wenjie},
+  year = {2026},
+  publisher = {alphaXiv},
+  url = {https://www.alphaxiv.org/abs/2611.resmisa-sparse-attention-long-context-inference},
+  keywords = {Computer Science (cs.CL), Machine Learning (cs.LG), Long-Context Language Models, Sparse Attention, LLM Inference, Attention Indexing, Mixture of Experts}
+}
+```
