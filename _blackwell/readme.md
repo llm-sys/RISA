@@ -1,9 +1,7 @@
 # RISA Blackwell HOT
 
-Selected algorithm source: resmisa_clean_v1. Complete HOT prefill uses select_prefill;
-decode token TopK remains exact_topk with the colleague paged minmax scorer.
-The shared correctness fixes remain. Unused diagnostic exports and experimental
-interfaces have been removed from the native wrappers.
+RISA uses `select_prefill` for HOT prefill and `exact_topk` with a paged
+minmax scorer for decoding.
 
 ## Download external headers
 
@@ -17,22 +15,20 @@ is needed; it supplies C++ headers only and does not replace vLLM's runtime depe
   submodule commit `f3fde58372d33e9a5650ba7b80fc48b3b49d40c8` (BSD-3-Clause).
   The DeepGEMM commit above pins this exact submodule.
 
-Run in Bash using a new dependency directory (change the first path if desired):
+From the `_blackwell` directory, run these commands in Bash. Use a fresh directory for the headers.
 
 ```bash
-export RESMISA_DEPS="$PWD/resmisa-deps"
-mkdir -p "$RESMISA_DEPS"
-git init -q "$RESMISA_DEPS/DeepGEMM"
-git -C "$RESMISA_DEPS/DeepGEMM" remote add origin https://github.com/deepseek-ai/DeepGEMM.git
-git -C "$RESMISA_DEPS/DeepGEMM" fetch --depth 1 origin 58af0be80213ac1bd2993c6ff6f1c97f66e574f8
-git -C "$RESMISA_DEPS/DeepGEMM" checkout --detach FETCH_HEAD
-git -C "$RESMISA_DEPS/DeepGEMM" submodule update --init --depth 1 third-party/cutlass
-export RESMISA_DEEPGEMM_INCLUDE="$RESMISA_DEPS/DeepGEMM/deep_gemm/include"
-export RESMISA_CUTLASS_INCLUDE="$RESMISA_DEPS/DeepGEMM/third-party/cutlass/include"
+export RISA_DEPS="$PWD/risa-deps"
+mkdir -p "$RISA_DEPS"
+git init -q "$RISA_DEPS/DeepGEMM"
+git -C "$RISA_DEPS/DeepGEMM" remote add origin https://github.com/deepseek-ai/DeepGEMM.git
+git -C "$RISA_DEPS/DeepGEMM" fetch --depth 1 origin 58af0be80213ac1bd2993c6ff6f1c97f66e574f8
+git -C "$RISA_DEPS/DeepGEMM" checkout --detach FETCH_HEAD
+git -C "$RISA_DEPS/DeepGEMM" submodule update --init --depth 1 third-party/cutlass
+source ./headers.sh
 ```
 
-Preserve the two include environment variables in every worker process that builds
-extensions. Keep these checkouts outside the installed Python package; on multiple
+The helper exports both include paths for the build. Run it in the same shell as the launcher and pass the exported variables to all workers. Keep these checkouts outside the installed Python package; on multiple
 nodes provide the same pinned dependencies and valid local paths on each node.
 The package neither downloads dependencies nor silently falls back to another version.
 Missing include roots produce an error naming the environment variable to set.
@@ -52,7 +48,7 @@ vLLM source/signature checks still apply. Install only one variant per environme
 From this variant directory:
 
 ```bash
-python -m pip install --no-index --no-deps --no-build-isolation ./resmisa_vllm_patch_v1_0
+python -m pip install --no-index --no-deps --no-build-isolation ./*_vllm_patch_v1_0
 bash ds_v32_vllm_serve.sh /path/to/DeepSeek-V3.2
 ```
 

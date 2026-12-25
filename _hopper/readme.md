@@ -1,8 +1,7 @@
 # RISA Hopper
 
-Selected algorithm source: resmisa_prefill_final_20261019_v2. September minmax prefill
-head selection is retained; prefill and decode token TopK both use resmisa_fast_topk.
-The colleague paged decode scorer and shared correctness fixes remain.
+RISA uses minmax head selection during prefill and fast top-K token selection
+during both prefill and decode. Decoding uses a paged scorer.
 This variant does not require the separately downloaded Blackwell headers.
 
 ## Install and run
@@ -16,7 +15,7 @@ vLLM source/signature checks still apply. Install only one variant per environme
 From this variant directory:
 
 ```bash
-python -m pip install --no-index --no-deps --no-build-isolation ./resmisa_vllm_patch_v1_0
+python -m pip install --no-index --no-deps --no-build-isolation ./*_vllm_patch_v1_0
 bash ds_v32_vllm_serve.sh /path/to/DeepSeek-V3.2
 ```
 

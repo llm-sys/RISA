@@ -2,15 +2,15 @@
 
 RISA extends MISA with an always-active shared expert that fuses the linear contributions of all indexer heads, while routed residual experts supply nonlinear corrections. The shared path preserves a direct gradient path through every head. Combined with LiteTopK, RISA achieves a 2.43× end-to-end time-to-first-token speedup over DSA at 1M context.
 
-[Paper (PDF)](resmisa.pdf) · The original manuscript uses the title **ResMiSA: Residual Mixture of Sparse Attention for Long-Context LLM Inference**.
+[Paper on alphaXiv](https://www.alphaxiv.org/abs/2611.resmisa-sparse-attention-long-context-inference)
 
 ## Code
 
-The inference implementation is available in two variants. The vLLM plugin retains its original `resmisa` package names, entry point and environment variables for compatibility.
+RISA provides two vLLM inference implementations.
 
 | Variant | Implementation | Setup |
 | --- | --- | --- |
-| [`_hopper/`](_hopper/) | Minmax prefill head selection and `resmisa_fast_topk` for prefill/decode token selection | [Installation and launcher](_hopper/readme.md) |
+| [`_hopper/`](_hopper/) | Minmax head selection during prefill and fast top-K token selection during prefill and decode | [Installation and launcher](_hopper/readme.md) |
 | [`_blackwell/`](_blackwell/) | SM100 HOT prefill selection and exact decode TopK with paged minmax scoring | [Installation, pinned headers, and launcher](_blackwell/readme.md) |
 
 This release includes the vLLM model plugin, indexer and CUDA/Triton/TileLang
@@ -35,7 +35,7 @@ After preparing the dependencies, clone the repository and install one variant.
 ```bash
 git clone https://github.com/llm-sys/RISA.git
 cd RISA/_blackwell  # alternatively: RISA/_hopper
-python -m pip install --no-index --no-deps --no-build-isolation ./resmisa_vllm_patch_v1_0
+python -m pip install --no-index --no-deps --no-build-isolation ./*_vllm_patch_v1_0
 bash ds_v32_vllm_serve.sh /path/to/DeepSeek-V3.2
 ```
 
@@ -61,4 +61,4 @@ licenses of external Blackwell headers.
 
 ## Authors
 
-Ruijie Zhou, Fanxu Meng, Zhixin Pan, Jinbao Xue, Ke Zhang, Jun Yu, Wenjie Pei
+Ruijie Zhou, Zhixin Pan, Fanxu Meng, Jinbao Xue, Ke Zhang, Jun Yu, Wenjie Pei
